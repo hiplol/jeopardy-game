@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Своя игра по Python — 6 тем, вопросы и очки.">
+  <meta name="description" content="Своя игра по Python — 8 тем, вопросы, команды и очки.">
   <title>Своя игра — Python</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,10 +11,7 @@
   <style>
     :root {
       --bg: #050a1a;
-      --bg2: #0a1330;
       --panel: #0f1b3d;
-      --panel-2: #13214a;
-      --panel-hover: #1a2d62;
       --border: rgba(120, 170, 255, 0.18);
       --border-strong: rgba(130, 195, 255, 0.55);
       --text: #ecf3ff;
@@ -22,10 +19,8 @@
       --accent: #66beff;
       --accent-soft: #a7dcff;
       --gold: #ffd36a;
-      --gold-glow: rgba(255, 211, 106, 0.25);
       --success: #63dfa0;
       --danger: #ff7f90;
-      --radius: 16px;
       --shadow: 0 16px 50px rgba(0,0,0,0.4);
       --transition: 180ms ease;
     }
@@ -40,13 +35,8 @@
       line-height: 1.5;
     }
     button { font: inherit; color: inherit; cursor: pointer; }
-
-    /* Background */
     .bg {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
       background:
         radial-gradient(ellipse 900px 500px at 50% -10%, rgba(40, 90, 200, 0.38), transparent 70%),
         radial-gradient(ellipse 700px 450px at 10% 30%, rgba(20, 60, 160, 0.28), transparent 70%),
@@ -54,10 +44,7 @@
         linear-gradient(180deg, #040816 0%, #08122b 50%, #050a1a 100%);
     }
     .stars {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
       background-image:
         radial-gradient(1px 1px at 8% 18%, rgba(255,255,255,0.85) 50%, transparent 51%),
         radial-gradient(1px 1px at 22% 72%, rgba(255,255,255,0.55) 50%, transparent 51%),
@@ -70,475 +57,110 @@
         radial-gradient(1px 1px at 93% 58%, rgba(255,255,255,0.55) 50%, transparent 51%),
         radial-gradient(1px 1px at 14% 48%, rgba(255,255,255,0.45) 50%, transparent 51%);
     }
-    .stars2 {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background-image:
-        radial-gradient(2px 2px at 18% 35%, rgba(120,190,255,0.35) 50%, transparent 52%),
-        radial-gradient(2px 2px at 72% 18%, rgba(120,190,255,0.3) 50%, transparent 52%),
-        radial-gradient(2px 2px at 82% 66%, rgba(120,190,255,0.25) 50%, transparent 52%),
-        radial-gradient(2px 2px at 42% 78%, rgba(120,190,255,0.25) 50%, transparent 52%);
-      filter: blur(0.5px);
-    }
+    .page { position: relative; z-index: 1; width: min(1600px, calc(100% - 40px)); margin: 0 auto; padding: 28px 0 40px; }
 
-    .page {
-      position: relative;
-      z-index: 1;
-      width: min(1480px, calc(100% - 40px));
-      margin: 0 auto;
-      padding: 28px 0 40px;
-    }
+    .header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 22px; flex-wrap: wrap; }
+    .brand-kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-soft); margin-bottom: 10px; }
+    .brand-kicker::before { content: ""; width: 26px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--accent), transparent); }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 4rem); line-height: 1; font-weight: 900; letter-spacing: -0.02em; text-transform: uppercase; }
+    h1 .glow { color: #bfe7ff; text-shadow: 0 0 30px rgba(102, 190, 255, 0.35); }
+    .subtitle { margin: 14px 0 0; color: var(--muted); font-size: 1rem; max-width: 760px; line-height: 1.7; }
 
-    /* Header */
-    .header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 24px;
-      flex-wrap: wrap;
-    }
-    .brand-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent-soft);
-      margin-bottom: 10px;
-    }
-    .brand-kicker::before {
-      content: "";
-      width: 26px;
-      height: 2px;
-      border-radius: 2px;
-      background: linear-gradient(90deg, var(--accent), transparent);
-    }
-    h1 {
-      margin: 0;
-      font-size: clamp(2rem, 5vw, 4rem);
-      line-height: 1;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      text-transform: uppercase;
-    }
-    h1 .glow {
-      color: #bfe7ff;
-      text-shadow: 0 0 30px rgba(102, 190, 255, 0.35);
-    }
-    .subtitle {
-      margin: 14px 0 0;
-      color: var(--muted);
-      font-size: 1rem;
-      max-width: 720px;
-      line-height: 1.7;
-    }
+    .header-right { display: flex; align-items: stretch; gap: 14px; flex-wrap: wrap; }
+    .scoreboard { background: linear-gradient(180deg, rgba(20, 38, 84, 0.85), rgba(10, 20, 48, 0.9)); border: 1px solid var(--border); border-radius: 18px; padding: 16px 20px; box-shadow: var(--shadow); }
+    .scoreboard-bottom { margin-top: 16px; }
+    .score-label { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+    .teams { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .team-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(120,170,255,0.1); background: rgba(255,255,255,0.03); cursor: pointer; transition: all var(--transition); min-width: 0; }
+    .team-row:hover { background: rgba(102,190,255,0.08); }
+    .team-row.active { border-color: rgba(102,190,255,0.55); background: rgba(102,190,255,0.12); box-shadow: inset 0 0 0 1px rgba(102,190,255,0.12); }
+    .team-name { font-weight: 700; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .team-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px rgba(102,190,255,0.7); opacity: 0; flex-shrink: 0; }
+    .team-row.active .team-dot { opacity: 1; }
+    .team-score { font-weight: 900; font-size: 1.25rem; color: var(--gold); font-variant-numeric: tabular-nums; min-width: 52px; text-align: right; }
+    .score-note { font-size: 0.84rem; color: #86a3ca; }
 
-    .header-right {
-      display: flex;
-      align-items: stretch;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .scoreboard {
-      background: linear-gradient(180deg, rgba(20, 38, 84, 0.85), rgba(10, 20, 48, 0.9));
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px 22px;
-      min-width: 220px;
-      box-shadow: var(--shadow);
-    }
-    .score-label {
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .score-value {
-      font-size: 2.2rem;
-      font-weight: 900;
-      line-height: 1;
-      color: var(--gold);
-      text-shadow: 0 0 24px rgba(255, 211, 106, 0.2);
-      font-variant-numeric: tabular-nums;
-    }
-    .score-note {
-      margin-top: 8px;
-      font-size: 0.8rem;
-      color: #86a3ca;
-    }
+    .controls { display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+    .team-count { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; background: rgba(15,27,61,0.7); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+    .team-count-label { font-size: 0.78rem; color: var(--muted); font-weight: 700; margin-right: 4px; }
+    .count-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid rgba(120,170,255,0.2); background: rgba(255,255,255,0.04); font-weight: 800; }
+    .count-btn.active { background: rgba(102,190,255,0.18); border-color: rgba(102,190,255,0.55); color: #cfeeff; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 18px; border-radius: 12px; border: 1px solid rgba(120, 170, 255, 0.25); background: rgba(255,255,255,0.04); color: var(--text); font-weight: 700; font-size: 0.9rem; transition: all var(--transition); white-space: nowrap; }
+    .btn:hover { background: rgba(102, 190, 255, 0.12); border-color: rgba(102, 190, 255, 0.45); transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, #2e79d8, #66beff); color: #06142d; border-color: transparent; box-shadow: 0 8px 24px rgba(102, 190, 255, 0.25); }
+    .btn-primary:hover { background: linear-gradient(135deg, #3a86e6, #7dccff); }
 
-    .controls {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      justify-content: center;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 18px;
-      border-radius: 12px;
-      border: 1px solid rgba(120, 170, 255, 0.25);
-      background: rgba(255,255,255,0.04);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.9rem;
-      transition: all var(--transition);
-      white-space: nowrap;
-    }
-    .btn:hover {
-      background: rgba(102, 190, 255, 0.12);
-      border-color: rgba(102, 190, 255, 0.45);
-      transform: translateY(-1px);
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, #2e79d8, #66beff);
-      color: #06142d;
-      border-color: transparent;
-      box-shadow: 0 8px 24px rgba(102, 190, 255, 0.25);
-    }
-    .btn-primary:hover {
-      background: linear-gradient(135deg, #3a86e6, #7dccff);
-    }
+    .board-wrap { background: linear-gradient(180deg, rgba(14, 26, 60, 0.7), rgba(7, 14, 34, 0.85)); border: 1px solid rgba(120, 170, 255, 0.16); border-radius: 24px; padding: 18px; box-shadow: var(--shadow); overflow: hidden; }
+    .board-scroll { overflow-x: auto; padding-bottom: 4px; }
+    .board { display: grid; grid-template-columns: repeat(8, minmax(140px, 1fr)); gap: 10px; min-width: 1240px; }
+    .cat { background: linear-gradient(180deg, #1a2f66 0%, #122453 100%); border: 1px solid rgba(130, 185, 255, 0.28); border-radius: 14px; min-height: 92px; padding: 14px 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: clamp(0.74rem, 1vw, 0.95rem); font-weight: 800; line-height: 1.35; text-transform: uppercase; letter-spacing: 0.02em; color: #eef6ff; box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); }
+    .cat span { display: block; overflow-wrap: break-word; }
+    .cell { min-height: 96px; border-radius: 14px; border: 1px solid rgba(120, 170, 255, 0.2); background: linear-gradient(180deg, #13265a 0%, #0e1d47 100%); color: var(--gold); font-size: clamp(1.5rem, 2.4vw, 2.4rem); font-weight: 900; display: flex; align-items: center; justify-content: center; text-shadow: 0 0 22px rgba(255, 211, 106, 0.18); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); transition: transform var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition); position: relative; user-select: none; }
+    .cell:hover:not(:disabled) { transform: translateY(-3px) scale(1.01); background: linear-gradient(180deg, #1b377d 0%, #132a63 100%); border-color: rgba(140, 200, 255, 0.6); box-shadow: 0 10px 28px rgba(0,0,0,0.28); }
+    .cell:disabled, .cell.used { cursor: default; color: rgba(155, 178, 218, 0.28); background: linear-gradient(180deg, #0d1836 0%, #0a142d 100%); border-color: rgba(120, 170, 255, 0.08); text-shadow: none; box-shadow: none; }
+    .cell.used::after { content: "✓"; position: absolute; bottom: 10px; right: 12px; font-size: 0.9rem; font-weight: 800; color: rgba(120, 180, 255, 0.25); }
+    .hint { margin-top: 16px; color: #86a3c9; font-size: 0.88rem; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
-    /* Board */
-    .board-wrap {
-      background: linear-gradient(180deg, rgba(14, 26, 60, 0.7), rgba(7, 14, 34, 0.85));
-      border: 1px solid rgba(120, 170, 255, 0.16);
-      border-radius: 24px;
-      padding: 18px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-    .board {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 12px;
-      min-width: 980px;
-    }
-    .board-scroll {
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-
-    .cat {
-      background: linear-gradient(180deg, #1a2f66 0%, #122453 100%);
-      border: 1px solid rgba(130, 185, 255, 0.28);
-      border-radius: 14px;
-      min-height: 96px;
-      padding: 16px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-size: clamp(0.9rem, 1.4vw, 1.15rem);
-      font-weight: 800;
-      line-height: 1.35;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #eef6ff;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
-    }
-    .cat span {
-      display: block;
-      max-width: 100%;
-      overflow-wrap: break-word;
-    }
-    .cat .cat-num {
-      display: block;
-      font-size: 0.68rem;
-      color: #8fb3e2;
-      letter-spacing: 0.14em;
-      margin-bottom: 6px;
-      font-weight: 700;
-    }
-
-    .cell {
-      min-height: 104px;
-      border-radius: 14px;
-      border: 1px solid rgba(120, 170, 255, 0.2);
-      background: linear-gradient(180deg, #13265a 0%, #0e1d47 100%);
-      color: var(--gold);
-      font-size: clamp(1.6rem, 2.8vw, 2.6rem);
-      font-weight: 900;
-      letter-spacing: 0.01em;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-shadow: 0 0 22px rgba(255, 211, 106, 0.18);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
-      transition: transform var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition), color var(--transition);
-      position: relative;
-      user-select: none;
-    }
-    .cell:hover:not(:disabled) {
-      transform: translateY(-3px) scale(1.01);
-      background: linear-gradient(180deg, #1b377d 0%, #132a63 100%);
-      border-color: rgba(140, 200, 255, 0.6);
-      box-shadow: 0 10px 28px rgba(0,0,0,0.28), 0 0 0 1px rgba(140,200,255,0.15), inset 0 1px 0 rgba(255,255,255,0.1);
-    }
-    .cell:active:not(:disabled) { transform: translateY(-1px); }
-    .cell:disabled,
-    .cell.used {
-      cursor: default;
-      color: rgba(155, 178, 218, 0.28);
-      background: linear-gradient(180deg, #0d1836 0%, #0a142d 100%);
-      border-color: rgba(120, 170, 255, 0.08);
-      text-shadow: none;
-      box-shadow: none;
-    }
-    .cell.used::after {
-      content: "✓";
-      position: absolute;
-      bottom: 10px;
-      right: 12px;
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: rgba(120, 180, 255, 0.25);
-      text-shadow: none;
-    }
-
-    .hint {
-      margin-top: 16px;
-      color: #86a3c9;
-      font-size: 0.88rem;
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    /* Modal */
-    .modal {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: none;
-      padding: 24px;
-      align-items: center;
-      justify-content: center;
-    }
+    .modal { position: fixed; inset: 0; z-index: 100; display: none; padding: 24px; align-items: center; justify-content: center; }
     .modal.open { display: flex; }
-    .modal-backdrop {
-      position: absolute;
-      inset: 0;
-      background: rgba(2, 6, 18, 0.76);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-    }
-    .modal-dialog {
-      position: relative;
-      width: min(920px, 100%);
-      max-height: calc(100vh - 48px);
-      overflow: auto;
-      background: linear-gradient(180deg, #16285a 0%, #0d193d 100%);
-      border: 1px solid rgba(130, 190, 255, 0.3);
-      border-radius: 28px;
-      padding: 34px 34px 30px;
-      box-shadow: 0 30px 100px rgba(0,0,0,0.6);
-      animation: pop 180ms ease-out;
-    }
-    @keyframes pop {
-      from { transform: translateY(14px) scale(0.98); opacity: 0; }
-      to { transform: translateY(0) scale(1); opacity: 1; }
-    }
-    .modal-close {
-      position: absolute;
-      top: 18px;
-      right: 18px;
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      border: 1px solid rgba(140, 175, 230, 0.2);
-      background: rgba(255,255,255,0.05);
-      color: var(--muted);
-      font-size: 1.1rem;
-      display: grid;
-      place-items: center;
-      transition: all var(--transition);
-    }
-    .modal-close:hover {
-      background: rgba(255,255,255,0.1);
-      color: var(--text);
-    }
-    .modal-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px 14px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-      padding-right: 44px;
-    }
-    .meta-pill {
-      padding: 8px 12px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      border: 1px solid rgba(120, 170, 255, 0.2);
-      background: rgba(102, 190, 255, 0.1);
-      color: #bfe4ff;
-    }
-    .meta-pill.value {
-      color: #ffe39a;
-      background: rgba(255, 211, 106, 0.1);
-      border-color: rgba(255, 211, 106, 0.25);
-    }
-    .question-label {
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #8fb1de;
-      margin-bottom: 14px;
-    }
-    .question-text {
-      margin: 0;
-      font-size: clamp(1.4rem, 3.2vw, 2.4rem);
-      line-height: 1.45;
-      font-weight: 700;
-      color: #f3f8ff;
-      max-width: 860px;
-    }
-    .question-text code, .answer-text code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      background: rgba(0,0,0,0.22);
-      padding: 0.1em 0.35em;
-      border-radius: 8px;
-      font-size: 0.92em;
-      color: #cfe9ff;
-      word-break: break-word;
-    }
-    .divider {
-      height: 1px;
-      background: rgba(130, 180, 255, 0.16);
-      margin: 28px 0;
-    }
-    .answer-area {
-      min-height: 110px;
-    }
-    .answer-label {
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #8fb1de;
-      margin-bottom: 12px;
-    }
-    .answer-text {
-      margin: 0;
-      font-size: clamp(1.2rem, 2.6vw, 1.9rem);
-      line-height: 1.5;
-      font-weight: 700;
-      color: #8ef0c2;
-      display: none;
-    }
+    .modal-backdrop { position: absolute; inset: 0; background: rgba(2, 6, 18, 0.76); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .modal-dialog { position: relative; width: min(940px, 100%); max-height: calc(100vh - 48px); overflow: auto; background: linear-gradient(180deg, #16285a 0%, #0d193d 100%); border: 1px solid rgba(130, 190, 255, 0.3); border-radius: 28px; padding: 34px 34px 30px; box-shadow: 0 30px 100px rgba(0,0,0,0.6); }
+    .modal-close { position: absolute; top: 18px; right: 18px; width: 42px; height: 42px; border-radius: 12px; border: 1px solid rgba(140, 175, 230, 0.2); background: rgba(255,255,255,0.05); color: var(--muted); font-size: 1.1rem; display: grid; place-items: center; }
+    .modal-close:hover { background: rgba(255,255,255,0.1); color: var(--text); }
+    .modal-meta { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; margin-bottom: 18px; padding-right: 44px; }
+    .meta-pill { padding: 8px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid rgba(120, 170, 255, 0.2); background: rgba(102, 190, 255, 0.1); color: #bfe4ff; }
+    .meta-pill.value { color: #ffe39a; background: rgba(255, 211, 106, 0.1); border-color: rgba(255, 211, 106, 0.25); }
+    .question-label, .answer-label { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8fb1de; margin-bottom: 12px; }
+    .question-text { margin: 0; font-size: clamp(1.3rem, 3vw, 2.2rem); line-height: 1.45; font-weight: 700; color: #f3f8ff; max-width: 860px; }
+    .question-text code, .answer-text code, .question-text pre, .answer-text pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .question-text code, .answer-text code { background: rgba(0,0,0,0.22); padding: 0.1em 0.35em; border-radius: 8px; font-size: 0.92em; color: #cfe9ff; word-break: break-word; }
+    .question-text pre, .answer-text pre { margin: 14px 0 0; padding: 16px; background: rgba(0,0,0,0.25); border: 1px solid rgba(120,170,255,0.12); border-radius: 12px; overflow: auto; font-size: 0.95rem; line-height: 1.7; white-space: pre-wrap; }
+    .divider { height: 1px; background: rgba(130, 180, 255, 0.16); margin: 28px 0; }
+    .answer-area { min-height: 90px; }
+    .answer-text { margin: 0; font-size: clamp(1.1rem, 2.4vw, 1.8rem); line-height: 1.5; font-weight: 700; color: #8ef0c2; display: none; }
     .answer-text.visible { display: block; }
-    .answer-placeholder {
-      margin: 0;
-      color: #7f98bf;
-      font-size: 0.98rem;
-      line-height: 1.7;
-    }
+    .answer-placeholder { margin: 0; color: #7f98bf; font-size: 0.98rem; line-height: 1.7; }
     .answer-placeholder.hidden { display: none; }
 
-    .modal-actions {
-      margin-top: 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .action-left, .action-right {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .btn-success {
-      background: rgba(99, 223, 160, 0.14);
-      border-color: rgba(99, 223, 160, 0.45);
-      color: #aaf2cc;
-    }
+    .modal-actions { margin-top: 28px; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .action-left, .action-right { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .award-box { display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+    .award-label { font-size: 0.78rem; color: #9bb5da; font-weight: 700; }
+    .team-pick { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .team-pick-btn { padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(120,170,255,0.2); background: rgba(255,255,255,0.04); font-weight: 700; font-size: 0.84rem; }
+    .team-pick-btn.active { background: rgba(102,190,255,0.16); border-color: rgba(102,190,255,0.55); color: #d8f1ff; }
+    .btn-success { background: rgba(99, 223, 160, 0.14); border-color: rgba(99, 223, 160, 0.45); color: #aaf2cc; }
     .btn-success:hover { background: rgba(99, 223, 160, 0.22); }
-    .btn-danger {
-      background: rgba(255, 127, 144, 0.12);
-      border-color: rgba(255, 127, 144, 0.42);
-      color: #ffc0c8;
-    }
+    .btn-danger { background: rgba(255, 127, 144, 0.12); border-color: rgba(255, 127, 144, 0.42); color: #ffc0c8; }
     .btn-danger:hover { background: rgba(255, 127, 144, 0.2); }
-    .btn-ghost {
-      background: rgba(255,255,255,0.04);
-    }
+    .btn-ghost { background: rgba(255,255,255,0.04); }
+    .status-bar { margin-top: 14px; min-height: 24px; font-size: 0.9rem; color: #9cc0f0; }
+    .footer { margin-top: 18px; padding: 8px 4px 0; color: #7f97bb; font-size: 0.84rem; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
-    .status-bar {
-      margin-top: 14px;
-      min-height: 24px;
-      font-size: 0.9rem;
-      color: #9cc0f0;
-    }
-
-    /* Footer */
-    .footer {
-      margin-top: 18px;
-      padding: 8px 4px 0;
-      color: #7f97bb;
-      font-size: 0.84rem;
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    @media (max-width: 900px) {
-      .page { width: min(1480px, calc(100% - 28px)); padding-top: 20px; }
-      .modal-dialog { padding: 26px 22px; }
-      .header { align-items: flex-start; }
-    }
-    @media (max-width: 600px) {
-      .scoreboard { min-width: 170px; width: 100%; }
-      .header-right { width: 100%; }
-      .controls { flex-direction: row; width: 100%; }
-      .controls .btn { flex: 1; }
-      .modal-actions { flex-direction: column; align-items: stretch; }
-      .action-left, .action-right { width: 100%; }
-      .action-left .btn, .action-right .btn { flex: 1; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      * { animation: none !important; transition: none !important; }
-    }
+    @media (max-width: 900px) { .page { width: min(1600px, calc(100% - 28px)); padding-top: 20px; } .modal-dialog { padding: 26px 22px; } .header { align-items: flex-start; } .award-box { align-items: flex-start; } .team-pick { justify-content: flex-start; } }
+    @media (max-width: 600px) { .scoreboard { min-width: 100%; } .header-right { width: 100%; } .controls { width: 100%; } .modal-actions { flex-direction: column; align-items: stretch; } .action-left, .action-right { width: 100%; } .action-left .btn, .action-right .btn { flex: 1; } }
   </style>
 </head>
 <body>
   <div class="bg" aria-hidden="true"></div>
   <div class="stars" aria-hidden="true"></div>
-  <div class="stars2" aria-hidden="true"></div>
 
   <div class="page">
     <header class="header">
       <div class="title-block">
         <div class="brand-kicker">Python</div>
         <h1><span class="glow">Своя игра</span></h1>
-        <p class="subtitle">Выбирай тему и стоимость вопроса. Чем выше цена — тем сложнее задача.</p>
+        <p class="subtitle">Выбирай тему и стоимость вопроса. Игра поддерживает команды — можно играть втроём или вчетвером.</p>
       </div>
       <div class="header-right">
-        <div class="scoreboard" aria-label="Счёт">
-          <div class="score-label">Счёт</div>
-          <div class="score-value" id="score">0</div>
-          <div class="score-note" id="progress-note">Открыто: 0 / 30</div>
-        </div>
         <div class="controls">
+          <div class="team-count" aria-label="Количество команд">
+            <span class="team-count-label">Команд:</span>
+            <button class="count-btn" data-count="1" type="button">1</button>
+            <button class="count-btn" data-count="2" type="button">2</button>
+            <button class="count-btn active" data-count="3" type="button">3</button>
+            <button class="count-btn" data-count="4" type="button">4</button>
+          </div>
           <button class="btn btn-primary" id="reset-btn" type="button">Новая игра</button>
           <button class="btn" id="rules-btn" type="button">Как играть</button>
         </div>
@@ -548,155 +170,156 @@
     <main>
       <div class="board-wrap">
         <div class="board-scroll">
-          <div class="board" id="board" aria-label="Игровое поле Своя игра">
-            <!-- Rendered by JS -->
-          </div>
+          <div class="board" id="board" aria-label="Игровое поле Своя игра"></div>
         </div>
         <div class="hint">
           <span>Нажми на цену, чтобы открыть вопрос.</span>
-          <span>После ответа отметь результат — счёт обновится автоматически.</span>
+          <span id="progress-note">Открыто: 0 / 48</span>
         </div>
+      </div>
+
+      <div class="scoreboard scoreboard-bottom" aria-label="Счёт команд">
+        <div class="score-label">Команды</div>
+        <div class="teams" id="teams"></div>
       </div>
     </main>
 
     <footer class="footer">
       <span>Своя игра</span>
-      <span>30 вопросов • 6 тем</span>
+      <span>48 вопросов • 8 тем</span>
     </footer>
   </div>
 
-  <!-- Question Modal -->
   <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="question-text">
     <div class="modal-backdrop" id="modal-backdrop"></div>
     <div class="modal-dialog">
       <button class="modal-close" id="modal-close" aria-label="Закрыть">✕</button>
       <div class="modal-meta">
-        <span class="meta-pill" id="modal-category">Сектор</span>
+        <span class="meta-pill" id="modal-category">Тема</span>
         <span class="meta-pill value" id="modal-value">100</span>
       </div>
-
       <div class="question-label">Вопрос</div>
       <p class="question-text" id="question-text"></p>
-
       <div class="divider"></div>
-
       <div class="answer-area">
         <div class="answer-label">Ответ</div>
         <p class="answer-placeholder" id="answer-placeholder">Нажмите «Показать ответ», когда будете готовы.</p>
         <p class="answer-text" id="answer-text"></p>
       </div>
-
       <div class="modal-actions">
         <div class="action-left">
           <button class="btn btn-primary" id="show-answer-btn" type="button">Показать ответ</button>
         </div>
-        <div class="action-right" id="judge-actions" style="display:none;">
-          <button class="btn btn-success" id="correct-btn" type="button">Верно +<span id="plus-points">0</span></button>
-          <button class="btn btn-danger" id="wrong-btn" type="button">Неверно −<span id="minus-points">0</span></button>
-          <button class="btn btn-ghost" id="skip-btn" type="button">Пропустить</button>
+        <div class="award-box" id="judge-actions" style="display:none;">
+          <div class="award-label">Какая команда отвечает?</div>
+          <div class="team-pick" id="team-pick"></div>
+          <div class="action-right">
+            <button class="btn btn-success" id="correct-btn" type="button">Верно +<span id="plus-points">0</span></button>
+            <button class="btn btn-danger" id="wrong-btn" type="button">Неверно −<span id="minus-points">0</span></button>
+            <button class="btn btn-ghost" id="skip-btn" type="button">Пропустить</button>
+          </div>
         </div>
       </div>
       <div class="status-bar" id="status-bar" aria-live="polite"></div>
     </div>
   </div>
 
-  <!-- Rules Modal -->
   <div class="modal" id="rules-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="rules-title">
     <div class="modal-backdrop" id="rules-backdrop"></div>
     <div class="modal-dialog" style="max-width: 720px;">
       <button class="modal-close" id="rules-close" aria-label="Закрыть">✕</button>
-      <div class="modal-meta">
-        <span class="meta-pill">Правила</span>
-      </div>
+      <div class="modal-meta"><span class="meta-pill">Правила</span></div>
       <h2 id="rules-title" style="margin:0 0 14px; font-size:2rem; line-height:1.2;">Как играть</h2>
       <div style="color:#cfe0fb; line-height:1.85; font-size:1rem;">
-        <p style="margin:0 0 12px;">1. Выберите сектор и стоимость вопроса на поле.</p>
-        <p style="margin:0 0 12px;">2. Прочитайте вопрос и дайте ответ вслух или про себя.</p>
-        <p style="margin:0 0 12px;">3. Нажмите <strong>«Показать ответ»</strong>, чтобы проверить себя.</p>
-        <p style="margin:0 0 12px;">4. Нажмите <strong>«Верно»</strong> или <strong>«Неверно»</strong> — счёт изменится на стоимость вопроса. Можно нажать «Пропустить», если не хотите засчитывать очки.</p>
-        <p style="margin:0;">5. Цель — открыть все вопросы и набрать как можно больше очков.</p>
+        <p style="margin:0 0 12px;">1. Выберите количество команд (1–4) и тему с ценой вопроса.</p>
+        <p style="margin:0 0 12px;">2. Прочитайте вопрос и дайте ответ.</p>
+        <p style="margin:0 0 12px;">3. Нажмите «Показать ответ», затем выберите команду и нажмите «Верно» или «Неверно».</p>
+        <p style="margin:0;">4. Очки прибавляются или вычитаются у выбранной команды. Цель — набрать больше очков.</p>
       </div>
-      <div class="modal-actions" style="justify-content:flex-end;">
-        <button class="btn btn-primary" id="rules-ok" type="button">Понятно</button>
-      </div>
+      <div class="modal-actions" style="justify-content:flex-end;"><button class="btn btn-primary" id="rules-ok" type="button">Понятно</button></div>
     </div>
   </div>
 
   <script>
     const CATEGORIES = [
-      {
-        name: "Выражения и типы",
-        questions: [
-          { value: 100, q: "Чему равно значение выражения <code>bool([])</code> в Python?", a: "<code>False</code> (пустой список — ложное значение)" },
-          { value: 200, q: "Что выведет этот код?<br><br><code>print(type({1, 2, 3}))</code>", a: "<code>&lt;class 'set'&gt;</code>" },
-          { value: 300, q: "Чему равно значение выражения <code>2 * 3 ** 2</code>?", a: "<code>18</code> (сначала степень: <code>3**2 = 9</code>, потом умножение)" },
-          { value: 400, q: "Что выведет этот код?<br><br><code>print(\"5\" + \"3\" * 2)</code>", a: "<code>533</code> (строка <code>\"3\"</code> повторится 2 раза, затем конкатенация)" },
-          { value: 500, q: "Что вернёт выражение <code>list(range(2, 10, 3))</code>?", a: "<code>[2, 5, 8]</code>" }
-        ]
-      },
-      {
-        name: "Условия и логика",
-        questions: [
-          { value: 100, q: "Чему равно значение выражения <code>True or False and False</code>?", a: "<code>True</code> (сначала <code>and</code>, потом <code>or</code>)" },
-          { value: 200, q: "Что выведет этот код?<br><br><code>x = 0</code><br><code>if x:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;print(\"yes\")</code><br><code>else:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;print(\"no\")</code>", a: "<code>no</code> (число <code>0</code> — ложное значение)" },
-          { value: 300, q: "Что выведет этот код?<br><br><code>a, b = 5, 10</code><br><code>print(a &gt; b or b == 10)</code>", a: "<code>True</code>" },
-          { value: 400, q: "Что выведет этот код?<br><br><code>x = 12</code><br><code>print(\"A\" if x % 4 == 0 else \"B\")</code>", a: "<code>A</code>" },
-          { value: 500, q: "Что выведет этот код?<br><br><code>n = 15</code><br><code>if n % 3 == 0 and n % 5 == 0:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;print(\"FizzBuzz\")</code><br><code>elif n % 3 == 0:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;print(\"Fizz\")</code><br><code>else:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;print(n)</code>", a: "<code>FizzBuzz</code>" }
-        ]
-      },
-      {
-        name: "Циклы",
-        questions: [
-          { value: 100, q: "Что вернёт выражение <code>sum(range(1, 5))</code>?", a: "<code>10</code> (1 + 2 + 3 + 4)" },
-          { value: 200, q: "Сколько итераций выполнит цикл <code>for i in range(2, 10, 2):</code> ?", a: "<code>4</code> итерации (значения: 2, 4, 6, 8)" },
-          { value: 300, q: "Что выведет этот код?<br><br><code>s = 0</code><br><code>for i in [1, 2, 3, 4, 5]:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;if i % 2 == 0:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;s += i</code><br><code>print(s)</code>", a: "<code>6</code> (сложены чётные: 2 + 4)" },
-          { value: 400, q: "Что выведет этот код?<br><br><code>for i in range(3):</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;pass</code><br><code>print(i)</code>", a: "<code>2</code> (переменная цикла сохраняет последнее значение)" },
-          { value: 500, q: "Что выведет этот код?<br><br><code>res = [i * i for i in range(6) if i % 2]</code><br><code>print(res)</code>", a: "<code>[1, 9, 25]</code> (квадраты нечётных чисел из диапазона)" }
-        ]
-      },
-      {
-        name: "Строки",
-        questions: [
-          { value: 100, q: "Что вернёт выражение <code>\"abracadabra\".count(\"a\")</code>?", a: "<code>5</code>" },
-          { value: 200, q: "Что вернёт выражение <code>\"  deep space  \".strip().split()</code>?", a: "<code>[\"deep\", \"space\"]</code>" },
-          { value: 300, q: "Что вернёт выражение <code>\"python\"[::-1]</code>?", a: "<code>\"nohtyp\"</code> (строка в обратном порядке)" },
-          { value: 400, q: "Что вернёт выражение <code>\"-\".join([\"2026\", \"04\", \"25\"])</code>?", a: "<code>\"2026-04-25\"</code>" },
-          { value: 500, q: "Что выведет этот код?<br><br><code>s = \"a1b2c3d4\"</code><br><code>print(\"\".join(c for c in s if c.isdigit()))</code>", a: "<code>1234</code>" }
-        ]
-      },
-      {
-        name: "Списки",
-        questions: [
-          { value: 100, q: "Что вернёт выражение <code>[1, 2, 3] + [4, 5]</code>?", a: "<code>[1, 2, 3, 4, 5]</code>" },
-          { value: 200, q: "Что выведет этот код?<br><br><code>a = [1, 2, 3]</code><br><code>b = a</code><br><code>b.append(4)</code><br><code>print(a)</code>", a: "<code>[1, 2, 3, 4]</code> (<code>a</code> и <code>b</code> ссылаются на один список)" },
-          { value: 300, q: "Что вернёт выражение <code>sorted([3, 1, 2, 2], reverse=True)</code>?", a: "<code>[3, 2, 2, 1]</code>" },
-          { value: 400, q: "Что выведет этот код?<br><br><code>nums = [10, 20, 30, 40, 50]</code><br><code>print(nums[1:4])</code>", a: "<code>[20, 30, 40]</code>" },
-          { value: 500, q: "Что выведет этот код?<br><br><code>a = [[0] * 3] * 2</code><br><code>a[0][0] = 1</code><br><code>print(a)</code>", a: "<code>[[1, 0, 0], [1, 0, 0]]</code> (обе строки — одна и та же ссылка)" }
-        ]
-      },
-      {
-        name: "Словари и множества",
-        questions: [
-          { value: 100, q: "Как правильно создать пустое множество в Python?", a: "<code>set()</code> (а <code>{}</code> создаёт пустой словарь)" },
-          { value: 200, q: "Что вернёт выражение <code>len({1, 2, 2, 3, 3, 3})</code>?", a: "<code>3</code> (множество хранит только уникальные элементы)" },
-          { value: 300, q: "Что выведет этот код?<br><br><code>d = {\"a\": 1, \"b\": 2}</code><br><code>print(d.get(\"c\", 0))</code>", a: "<code>0</code> (ключа <code>\"c\"</code> нет, вернулось значение по умолчанию)" },
-          { value: 400, q: "Что вернёт выражение <code>{1, 2, 3} &amp; {2, 3, 4}</code>?", a: "<code>{2, 3}</code> (пересечение множеств)" },
-          { value: 500, q: "Что выведет этот код?<br><br><code>d = {\"x\": 1, \"y\": 2, \"z\": 3}</code><br><code>res = {v: k for k, v in d.items()}</code><br><code>print(res[2])</code>", a: "<code>y</code> (словарь «перевёрнут»: ключи и значения поменялись местами)" }
-        ]
-      }
+      { name: "Выражения и типы", questions: [
+        { value: 100, q: "Чему равно значение выражения <code>bool(0)</code>?", a: "<code>False</code>" },
+        { value: 200, q: "Что выведет этот код?<pre>print(type((1, 2, 3)))</pre>", a: "<code>&lt;class 'tuple'&gt;</code>" },
+        { value: 300, q: "Чему равно значение выражения <code>2 + 3 * 4 ** 2</code>?", a: "<code>50</code> (сначала степень, потом умножение, потом сложение)" },
+        { value: 400, q: "Что выведет этот код?<pre>print('Py' + 'thon' * 2)</pre>", a: "<code>Pythonthon</code>" },
+        { value: 500, q: "Что выведет этот код?<pre>values = [1, 2, 3]\nprint(bool(values), bool(''))</pre>", a: "<code>True False</code>" },
+        { value: 600, q: "Что выведет этот код и почему результат неожиданный?<pre>print(0.1 + 0.2 == 0.3)\nprint(0.1 + 0.2)</pre>", a: "<code>False</code> и <code>0.30000000000000004</code>. Числа с плавающей точкой хранятся приближённо в двоичном виде, поэтому возникает ошибка округления." }
+      ]},
+      { name: "Условия и логика", questions: [
+        { value: 100, q: "Чему равно значение выражения <code>True and not False</code>?", a: "<code>True</code>" },
+        { value: 200, q: "Что выведет этот код?<pre>x = 7\nif x % 2 == 0:\n    print('even')\nelse:\n    print('odd')</pre>", a: "<code>odd</code>" },
+        { value: 300, q: "Что выведет этот код?<pre>age = 16\nprint('ok' if age >= 18 else 'no')</pre>", a: "<code>no</code>" },
+        { value: 400, q: "Что выведет этот код?<pre>a, b, c = 3, 5, 4\nprint(a < b < 10 and c != 4)</pre>", a: "<code>False</code>" },
+        { value: 500, q: "Что выведет этот код?<pre>n = 12\nif n % 3 == 0 and n % 4 == 0:\n    print('A')\nelif n % 3 == 0:\n    print('B')\nelse:\n    print('C')</pre>", a: "<code>A</code>" },
+        { value: 600, q: "Что выведет этот код?<pre>print([] == False)\nprint([] is False)\nprint(not [])</pre>", a: "<code>False</code>, <code>False</code>, <code>True</code>. Пустой список — ложное значение, но он не равен <code>False</code> и не является тем же объектом." }
+      ]},
+      { name: "Циклы", questions: [
+        { value: 100, q: "Что вернёт выражение <code>sum(range(1, 6))</code>?", a: "<code>15</code>" },
+        { value: 200, q: "Сколько раз выполнится цикл?<pre>for i in range(2, 11, 2):\n    pass</pre>", a: "5 раз (2, 4, 6, 8, 10)" },
+        { value: 300, q: "Что выведет этот код?<pre>total = 0\nfor n in [1, 2, 3, 4, 5]:\n    if n % 2:\n        total += n\nprint(total)</pre>", a: "<code>9</code>" },
+        { value: 400, q: "Что выведет этот код?<pre>for i in range(5):\n    if i == 3:\n        break\nprint(i)</pre>", a: "<code>3</code>" },
+        { value: 500, q: "Что выведет этот код?<pre>res = [x * x for x in range(1, 6) if x % 2 == 0]\nprint(res)</pre>", a: "<code>[4, 16]</code>" },
+        { value: 600, q: "Что выведет этот код?<pre>result = []\nfor i in range(3):\n    for j in range(2):\n        if i == j:\n            result.append((i, j))\nprint(result)\nprint(len(result))</pre>", a: "<code>[(0, 0), (1, 1)]</code> и <code>2</code>. Условие выполняется только когда <code>i</code> равно <code>j</code>." }
+      ]},
+      { name: "Строки", questions: [
+        { value: 100, q: "Что вернёт выражение <code>len('Python')</code>?", a: "<code>6</code>" },
+        { value: 200, q: "Что вернёт выражение <code>'hello world'.title()</code>?", a: "<code>'Hello World'</code>" },
+        { value: 300, q: "Что вернёт выражение <code>'programming'[3:7]</code>?", a: "<code>'gram'</code>" },
+        { value: 400, q: "Что выведет этот код?<pre>text = '  data science  '\nprint(text.strip().upper())</pre>", a: "<code>DATA SCIENCE</code>" },
+        { value: 500, q: "Что выведет этот код?<pre>s = 'a1b2c3'\ndigits = ''.join(ch for ch in s if ch.isdigit())\nprint(digits)</pre>", a: "<code>123</code>" },
+        { value: 600, q: "Что выведет этот код?<pre>text = 'mississippi'\nparts = text.split('ss')\nprint(parts)\nprint(len(parts))</pre>", a: "<code>['mi', 'i', 'ippi']</code> и <code>3</code>. Строка разделяется по подстроке <code>'ss'</code>, сама подстрока в результат не попадает." }
+      ]},
+      { name: "Списки", questions: [
+        { value: 100, q: "Что вернёт выражение <code>[1, 2] + [3, 4]</code>?", a: "<code>[1, 2, 3, 4]</code>" },
+        { value: 200, q: "Что выведет этот код?<pre>nums = [10, 20, 30]\nnums.append(40)\nprint(nums)</pre>", a: "<code>[10, 20, 30, 40]</code>" },
+        { value: 300, q: "Что выведет этот код?<pre>a = [1, 2, 3]\nb = a\nb[0] = 99\nprint(a)</pre>", a: "<code>[99, 2, 3]</code> (список передаётся по ссылке)" },
+        { value: 400, q: "Что выведет этот код?<pre>nums = [5, 1, 4, 2]\nprint(sorted(nums)[-2])</pre>", a: "<code>4</code> (второй по величине элемент)" },
+        { value: 500, q: "Что выведет этот код?<pre>matrix = [[1, 2], [3, 4], [5, 6]]\nprint([row[0] for row in matrix])</pre>", a: "<code>[1, 3, 5]</code>" },
+        { value: 600, q: "Что выведет этот код?<pre>a = [1, [2, 3], 4]\nb = a.copy()\nb[1][0] = 99\nb[0] = 77\nprint(a)\nprint(b)</pre>", a: "<code>[1, [99, 3], 4]</code> и <code>[77, [99, 3], 4]</code>. <code>copy()</code> делает поверхностную копию: вложенный список остался общим." }
+      ]},
+      { name: "Словари и множества", questions: [
+        { value: 100, q: "Как создать пустое множество в Python?", a: "<code>set()</code>" },
+        { value: 200, q: "Что выведет этот код?<pre>d = {'a': 1, 'b': 2}\nprint(d['b'])</pre>", a: "<code>2</code>" },
+        { value: 300, q: "Что выведет этот код?<pre>d = {'a': 1}\nprint(d.get('z', 0))</pre>", a: "<code>0</code>" },
+        { value: 400, q: "Что вернёт выражение <code>{1, 2, 3} | {3, 4}</code>?", a: "<code>{1, 2, 3, 4}</code> (объединение множеств)" },
+        { value: 500, q: "Что выведет этот код?<pre>words = ['apple', 'banana', 'apple', 'pear']\nprint(len(set(words)))</pre>", a: "<code>3</code> (уникальные слова)" },
+        { value: 600, q: "Что выведет этот код?<pre>text = 'one two one three two one'\ncounts = {}\nfor w in text.split():\n    counts[w] = counts.get(w, 0) + 1\nprint(counts['one'])\nprint(len(counts))</pre>", a: "<code>3</code> и <code>3</code>. Словарь считает частоты слов: <code>one</code> встречается 3 раза, всего уникальных слов 3." }
+      ]},
+      { name: "Кортежи и функции", questions: [
+        { value: 100, q: "Чем кортеж (<code>tuple</code>) отличается от списка (<code>list</code>)?", a: "Кортеж неизменяемый, список — изменяемый." },
+        { value: 200, q: "Что выведет этот код?<pre>t = (1, 2, 3)\nprint(t[1])</pre>", a: "<code>2</code>" },
+        { value: 300, q: "Что выведет этот код?<pre>def add(a, b=2):\n    return a + b\n\nprint(add(5))</pre>", a: "<code>7</code>" },
+        { value: 400, q: "Что выведет этот код?<pre>def f(*args):\n    return sum(args)\n\nprint(f(1, 2, 3, 4))</pre>", a: "<code>10</code>" },
+        { value: 500, q: "Что выведет этот код?<pre>def make_pair(x, y):\n    return x, y\n\na, b = make_pair(10, 20)\nprint(b)</pre>", a: "<code>20</code> (функция вернула кортеж)" },
+        { value: 600, q: "Что выведет этот код?<pre>def outer(x):\n    def inner(y):\n        return x + y\n    return inner\n\nf = outer(10)\nprint(f(5))\nprint(f(20))</pre>", a: "<code>15</code> и <code>30</code>. Это замыкание: функция <code>inner</code> запомнила значение <code>x = 10</code> из внешней функции." }
+      ]},
+      { name: "Найди баг", questions: [
+        { value: 100, q: "Найдите баг в коде:<pre>name = input('Name: ')\nprint('Hello ' + Name)</pre>", a: "Переменная <code>Name</code> написана с большой буквы. Правильно: <code>name</code> (Python чувствителен к регистру)." },
+        { value: 200, q: "Найдите баг в коде:<pre>x = '5'\ny = 2\nprint(x + y)</pre>", a: "Нельзя складывать строку и число (<code>TypeError</code>). Нужно привести типы: <code>int(x) + y</code> или <code>x + str(y)</code>." },
+        { value: 300, q: "Найдите баг в коде:<pre>nums = [1, 2, 3]\nprint(nums[3])</pre>", a: "Индекс вне диапазона (<code>IndexError</code>). У списка из 3 элементов допустимые индексы: 0, 1, 2." },
+        { value: 400, q: "Найдите баг в коде:<pre>def greet(name):\n    print('Hello, ' + name)\n\nresult = greet('Ann')\nprint(result.upper())</pre>", a: "Функция <code>greet()</code> ничего не возвращает, поэтому <code>result</code> равен <code>None</code>. Вызов <code>None.upper()</code> вызовет ошибку." },
+        { value: 500, q: "Найдите баг в коде:<pre>def add_item(item, items=[]):\n    items.append(item)\n    return items\n\nprint(add_item(1))\nprint(add_item(2))</pre>", a: "Мутабельное значение по умолчанию <code>[]</code> создаётся один раз. Второй вызов вернёт <code>[1, 2]</code>. Нужно использовать <code>None</code> и создавать новый список внутри функции." },
+        { value: 600, q: "Найдите баг (код не падает с ошибкой, но работает неправильно):<pre>def is_even(n):\n    if n % 2 == 0:\n        return True\n    else:\n        return False\n\nnumbers = [1, 2, 3, 4, 5]\nresult = []\nfor n in numbers:\n    if is_even(n) == False:\n        result = result.append(n)\nprint(result)</pre>", a: "Баг в <code>result = result.append(n)</code>. <code>append()</code> изменяет список и возвращает <code>None</code>, поэтому на второй итерации <code>result</code> станет <code>None</code>. Правильно: <code>result.append(n)</code>." }
+      ]}
     ];
 
-    // State
-    let score = 0;
-    let used = {}; // key: "catIndex-qIndex" => true
-    let current = null; // {catIndex, qIndex, value}
+    let score = 0; // unused legacy
+    let used = {};
+    let current = null;
+    let teamCount = 3;
+    let activeTeam = 0;
+    let teams = [];
 
     const boardEl = document.getElementById('board');
-    const scoreEl = document.getElementById('score');
+    const teamsEl = document.getElementById('teams');
     const progressNoteEl = document.getElementById('progress-note');
     const resetBtn = document.getElementById('reset-btn');
 
-    // Modal elements
     const modal = document.getElementById('modal');
     const modalBackdrop = document.getElementById('modal-backdrop');
     const modalClose = document.getElementById('modal-close');
@@ -713,48 +336,68 @@
     const plusPoints = document.getElementById('plus-points');
     const minusPoints = document.getElementById('minus-points');
     const statusBar = document.getElementById('status-bar');
+    const teamPickEl = document.getElementById('team-pick');
 
-    // Rules modal
     const rulesModal = document.getElementById('rules-modal');
     const rulesBackdrop = document.getElementById('rules-backdrop');
     const rulesClose = document.getElementById('rules-close');
     const rulesOk = document.getElementById('rules-ok');
     const rulesBtn = document.getElementById('rules-btn');
 
-    function totalQuestions() {
-      return CATEGORIES.reduce((sum, c) => sum + c.questions.length, 0);
+    function totalQuestions() { return CATEGORIES.reduce((sum, c) => sum + c.questions.length, 0); }
+    function usedCount() { return Object.keys(used).length; }
+
+    function defaultTeams(n) {
+      const names = ['Команда 1', 'Команда 2', 'Команда 3', 'Команда 4'];
+      return Array.from({ length: n }, (_, i) => ({ name: names[i], score: 0 }));
     }
 
-    function usedCount() {
-      return Object.keys(used).length;
+    function setTeamCount(n) {
+      teamCount = n;
+      teams = defaultTeams(n);
+      activeTeam = 0;
+      document.querySelectorAll('.count-btn').forEach(btn => btn.classList.toggle('active', Number(btn.dataset.count) === n));
+      renderTeams();
+      renderTeamPick();
     }
 
-    function updateScoreboard() {
-      scoreEl.textContent = String(score);
-      progressNoteEl.textContent = "Открыто: " + usedCount() + " / " + totalQuestions();
+    function renderTeams() {
+      teamsEl.innerHTML = '';
+      teams.forEach((team, i) => {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'team-row' + (i === activeTeam ? ' active' : '');
+        row.innerHTML = `<span class="team-name"><span class="team-dot"></span>${escapeHtml(team.name)}</span><span class="team-score">${team.score}</span>`;
+        row.addEventListener('click', () => { activeTeam = i; renderTeams(); renderTeamPick(); });
+        teamsEl.appendChild(row);
+      });
+      progressNoteEl.textContent = 'Открыто: ' + usedCount() + ' / ' + totalQuestions();
+    }
+
+    function renderTeamPick() {
+      teamPickEl.innerHTML = '';
+      teams.forEach((team, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'team-pick-btn' + (i === activeTeam ? ' active' : '');
+        btn.textContent = team.name;
+        btn.addEventListener('click', () => { activeTeam = i; renderTeams(); renderTeamPick(); });
+        teamPickEl.appendChild(btn);
+      });
     }
 
     function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
     }
 
     function buildBoard() {
       boardEl.innerHTML = '';
-
-      // Category headers
       CATEGORIES.forEach((cat) => {
         const el = document.createElement('div');
         el.className = 'cat';
         el.innerHTML = '<span>' + escapeHtml(cat.name) + '</span>';
         boardEl.appendChild(el);
       });
-
-      // Question rows (by value index)
       const rowCount = CATEGORIES[0].questions.length;
       for (let r = 0; r < rowCount; r++) {
         for (let c = 0; c < CATEGORIES.length; c++) {
@@ -763,8 +406,6 @@
           const btn = document.createElement('button');
           btn.className = 'cell' + (used[key] ? ' used' : '');
           btn.type = 'button';
-          btn.dataset.cat = String(c);
-          btn.dataset.q = String(r);
           btn.textContent = String(q.value);
           btn.disabled = !!used[key];
           btn.setAttribute('aria-label', CATEGORIES[c].name + ' за ' + q.value);
@@ -778,10 +419,8 @@
       const key = catIndex + '-' + qIndex;
       if (used[key]) return;
       current = { catIndex, qIndex, value: CATEGORIES[catIndex].questions[qIndex].value };
-
       const cat = CATEGORIES[catIndex];
       const q = cat.questions[qIndex];
-
       modalCategory.textContent = cat.name;
       modalValue.textContent = q.value;
       questionText.innerHTML = q.q;
@@ -793,7 +432,7 @@
       plusPoints.textContent = String(q.value);
       minusPoints.textContent = String(q.value);
       statusBar.textContent = '';
-
+      renderTeamPick();
       openModal(modal);
       showAnswerBtn.focus({ preventScroll: true });
     }
@@ -803,79 +442,77 @@
       answerPlaceholder.classList.add('hidden');
       showAnswerBtn.style.display = 'none';
       judgeActions.style.display = 'flex';
-      correctBtn.focus({ preventScroll: true });
+      renderTeamPick();
     }
 
     function resolveQuestion(mode) {
       if (!current) return;
       const key = current.catIndex + '-' + current.qIndex;
       const value = current.value;
-
       if (mode === 'correct') {
-        score += value;
-        statusBar.textContent = 'Засчитано: +' + value;
+        teams[activeTeam].score += value;
+        statusBar.textContent = teams[activeTeam].name + ': +' + value;
       } else if (mode === 'wrong') {
-        score -= value;
-        statusBar.textContent = 'Снято: −' + value;
+        teams[activeTeam].score -= value;
+        statusBar.textContent = teams[activeTeam].name + ': −' + value;
       } else {
         statusBar.textContent = 'Вопрос закрыт без изменения счёта.';
       }
-
       used[key] = true;
       current = null;
-      updateScoreboard();
+      renderTeams();
       buildBoard();
       closeModal(modal);
     }
 
     function resetGame() {
-      if (usedCount() > 0) {
-        const ok = confirm('Начать новую игру? Текущий счёт и открытые вопросы будут сброшены.');
-        if (!ok) return;
-      }
-      score = 0;
+      if (usedCount() > 0 && !confirm('Начать новую игру? Счёт и открытые вопросы будут сброшены.')) return;
       used = {};
       current = null;
-      updateScoreboard();
+      teams = defaultTeams(teamCount);
+      activeTeam = 0;
+      renderTeams();
       buildBoard();
       closeModal(modal);
     }
 
     function openModal(el) {
-      document.querySelectorAll('.modal.open').forEach(m => {
-        m.classList.remove('open');
-        m.setAttribute('aria-hidden', 'true');
-      });
+      document.querySelectorAll('.modal.open').forEach(m => { m.classList.remove('open'); m.setAttribute('aria-hidden', 'true'); });
       el.classList.add('open');
       el.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
     }
-
     function closeModal(el) {
       el.classList.remove('open');
       el.setAttribute('aria-hidden', 'true');
-      if (!document.querySelector('.modal.open')) {
-        document.body.style.overflow = '';
-      }
+      if (!document.querySelector('.modal.open')) document.body.style.overflow = '';
       if (el === modal) current = null;
     }
 
-    // Events
     showAnswerBtn.addEventListener('click', revealAnswer);
     correctBtn.addEventListener('click', () => resolveQuestion('correct'));
     wrongBtn.addEventListener('click', () => resolveQuestion('wrong'));
     skipBtn.addEventListener('click', () => resolveQuestion('skip'));
-
     modalBackdrop.addEventListener('click', () => closeModal(modal));
     modalClose.addEventListener('click', () => closeModal(modal));
-
     rulesBtn.addEventListener('click', () => openModal(rulesModal));
     rulesBackdrop.addEventListener('click', () => closeModal(rulesModal));
     rulesClose.addEventListener('click', () => closeModal(rulesModal));
     rulesOk.addEventListener('click', () => closeModal(rulesModal));
-
     resetBtn.addEventListener('click', resetGame);
-
+    document.querySelectorAll('.count-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const n = Number(btn.dataset.count);
+        if (n === teamCount) return;
+        if (usedCount() > 0 || teams.some(t => t.score !== 0)) {
+          if (!confirm('Сменить количество команд и сбросить текущую игру?')) return;
+        }
+        used = {};
+        current = null;
+        setTeamCount(n);
+        buildBoard();
+      });
+    });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (rulesModal.classList.contains('open')) closeModal(rulesModal);
@@ -883,9 +520,12 @@
       }
     });
 
-    // Init
+    setTeamCount(3);
     buildBoard();
-    updateScoreboard();
   </script>
 </body>
 </html>
+
+
+
+
